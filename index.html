@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>City General Hospital</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Playfair+Display:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    .font-heading { font-family: 'Playfair Display', serif; }
+    .font-body { font-family: 'DM Sans', sans-serif; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body">
+  <div id="app-wrapper" class="w-full h-full overflow-auto" style="background-color: #f8fafc;"><!-- Navigation -->
+   <nav class="sticky top-0 z-50 backdrop-blur-md" style="background-color: rgba(255,255,255,0.95); border-bottom: 1px solid #e2e8f0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex items-center justify-between h-16 sm:h-20">
+      <div class="flex items-center gap-3">
+       <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);">
+        <svg class="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+        </svg>
+       </div>
+       <div>
+        <h1 id="nav-hospital-name" class="font-heading font-semibold text-lg sm:text-xl" style="color: #0f172a;">City General Hospital</h1>
+        <p id="nav-tagline" class="text-xs hidden sm:block" style="color: #64748b;">Compassionate Care, Advanced Medicine</p>
+       </div>
+      </div>
+      <div class="hidden md:flex items-center gap-8"><a href="#services" class="text-sm font-medium transition-colors hover:opacity-70" style="color: #475569;">Services</a> <a href="#departments" class="text-sm font-medium transition-colors hover:opacity-70" style="color: #475569;">Departments</a> <a href="#doctors" class="text-sm font-medium transition-colors hover:opacity-70" style="color: #475569;">Our Doctors</a> <a href="#contact" class="text-sm font-medium transition-colors hover:opacity-70" style="color: #475569;">Contact</a>
+      </div>
+      <div class="flex items-center gap-3"><a href="#contact" class="px-4 py-2 sm:px-6 sm:py-2.5 rounded-full text-white text-sm font-medium transition-all hover:shadow-lg hover:scale-105" style="background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);"> Book Appointment </a>
+      </div>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <header class="relative overflow-hidden" style="background: linear-gradient(135deg, #0d9488 0%, #0f766e 50%, #134e4a 100%);">
+    <div class="absolute inset-0 opacity-10">
+     <svg class="w-full h-full" viewbox="0 0 100 100" preserveaspectratio="none"><defs>
+       <pattern id="grid" width="10" height="10" patternunits="userSpaceOnUse">
+        <path d="M 10 0 L 0 0 0 10" fill="none" stroke="white" stroke-width="0.5" />
+       </pattern>
+      </defs> <rect width="100" height="100" fill="url(#grid)" />
+     </svg>
+    </div>
+    <div class="absolute top-20 right-10 w-64 h-64 rounded-full opacity-20" style="background: radial-gradient(circle, #5eead4 0%, transparent 70%);"></div>
+    <div class="absolute bottom-10 left-10 w-48 h-48 rounded-full opacity-20" style="background: radial-gradient(circle, #5eead4 0%, transparent 70%);"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-32">
+     <div class="max-w-3xl">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style="background-color: rgba(255,255,255,0.15);"><span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span> <span class="text-emerald-100 text-sm font-medium">24/7 Emergency Care Available</span>
+      </div>
+      <h2 id="hero-title" class="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">Your Health Is Our Priority</h2>
+      <p id="hero-subtitle" class="text-lg sm:text-xl text-emerald-100 mb-8 max-w-2xl leading-relaxed">Providing exceptional healthcare with cutting-edge technology and compassionate medical professionals dedicated to your well-being.</p>
+      <div class="flex flex-wrap gap-4"><a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium transition-all hover:shadow-xl hover:scale-105" style="background-color: #ffffff; color: #0f766e;">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg> Schedule Visit </a> <a href="tel:5551234567" class="inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium transition-all hover:bg-white/20" style="background-color: rgba(255,255,255,0.1); color: #ffffff; border: 1px solid rgba(255,255,255,0.3);">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+        </svg><span id="hero-phone">(555) 123-4567</span> </a>
+      </div>
+     </div>
+    </div>
+   </header><!-- Quick Stats -->
+   <section class="relative -mt-8 z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+     <div class="p-6 rounded-2xl shadow-lg text-center" style="background-color: #ffffff;">
+      <div class="text-3xl sm:text-4xl font-bold font-heading" style="color: #0d9488;">
+       50+
+      </div>
+      <div class="text-sm mt-1" style="color: #64748b;">
+       Expert Doctors
+      </div>
+     </div>
+     <div class="p-6 rounded-2xl shadow-lg text-center" style="background-color: #ffffff;">
+      <div class="text-3xl sm:text-4xl font-bold font-heading" style="color: #0d9488;">
+       15k+
+      </div>
+      <div class="text-sm mt-1" style="color: #64748b;">
+       Happy Patients
+      </div>
+     </div>
+     <div class="p-6 rounded-2xl shadow-lg text-center" style="background-color: #ffffff;">
+      <div class="text-3xl sm:text-4xl font-bold font-heading" style="color: #0d9488;">
+       20+
+      </div>
+      <div class="text-sm mt-1" style="color: #64748b;">
+       Specializations
+      </div>
+     </div>
+     <div class="p-6 rounded-2xl shadow-lg text-center" style="background-color: #ffffff;">
+      <div class="text-3xl sm:text-4xl font-bold font-heading" style="color: #0d9488;">
+       24/7
+      </div>
+      <div class="text-sm mt-1" style="color: #64748b;">
+       Emergency Care
+      </div>
+     </div>
+    </div>
+   </section><!-- Services Section -->
+   <section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+    <div class="text-center mb-12"><span class="inline-block px-4 py-1.5 rounded-full text-sm font-medium mb-4" style="background-color: #ccfbf1; color: #0f766e;">Our Services</span>
+     <h3 class="font-heading text-3xl sm:text-4xl font-bold mb-4" style="color: #0f172a;">Comprehensive Healthcare</h3>
+     <p class="max-w-2xl mx-auto" style="color: #64748b;">We offer a wide range of medical services to meet all your healthcare needs under one roof.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Service Card 1 -->
+     <div class="group p-6 rounded-2xl transition-all duration-300 hover:shadow-xl hover:-translate-y-1" style="background-color: #ffffff; border: 1px solid #e2e8f0;">
+      <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-4 transition-colors" style="background-color: #ccfbf1;">
+       <svg class="w-7 h-7" style="color: #0d9488;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+       </svg>
+      </div>
+      <h4 class="font-heading text-xl font-semibold mb-2" style="color: #0f172a;">Cardiology</h4>
+      <p class="text-sm leading-relaxed" style="color: #64748b;">Advanced heart care with state-of-the-art diagnostic and treatment facilities.</p>
+     </div><!-- Service Card 2 -->
+     <div class="group p-6 rounded-2xl transition-all duration-300 hover:shadow-xl hover:-translate-y-1" style="background-color: #ffffff; border: 1px solid #e2e8f0;">
+      <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-4" style="background-color: #ccfbf1;">
+       <svg class="w-7 h-7" style="color: #0d9488;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+       </svg>
+      </div>
+      <h4 class="font-heading text-xl font-semibold mb-2" style="color: #0f172a;">Neurology</h4>
+      <p class="text-sm leading-relaxed" style="color: #64748b;">Expert care for brain and nervous system disorders with cutting-edge technology.</p>
+     </div><!-- Service Card 3 -->
+     <div class="group p-6 rounded-2xl transition-all duration-300 hover:shadow-xl hover:-translate-y-1" style="background-color: #ffffff; border: 1px solid #e2e8f0;">
+      <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-4" style="background-color: #ccfbf1;">
+       <svg class="w-7 h-7" style="color: #0d9488;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+       </svg>
+      </div>
+      <h4 class="font-heading text-xl font-semibold mb-2" style="color: #0f172a;">Laboratory</h4>
+      <p class="text-sm leading-relaxed" style="color: #64748b;">Comprehensive diagnostic testing with quick and accurate results.</p>
+     </div><!-- Service Card 4 -->
+     <div class="group p-6 rounded-2xl transition-all duration-300 hover:shadow-xl hover:-translate-y-1" style="background-color: #ffffff; border: 1px solid #e2e8f0;">
+      <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-4" style="background-color: #ccfbf1;">
+       <svg class="w-7 h-7" style="color: #0d9488;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+       </svg>
+      </div>
+      <h4 class="font-heading text-xl font-semibold mb-2" style="color: #0f172a;">Pediatrics</h4>
+      <p class="text-sm leading-relaxed" style="color: #64748b;">Specialized care for infants, children, and adolescents in a friendly environment.</p>
+     </div><!-- Service Card 5 -->
+     <div class="group p-6 rounded-2xl transition-all duration-300 hover:shadow-xl hover:-translate-y-1" style="background-color: #ffffff; border: 1px solid #e2e8f0;">
+      <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-4" style="background-color: #ccfbf1;">
+       <svg class="w-7 h-7" style="color: #0d9488;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+       </svg>
+      </div>
+      <h4 class="font-heading text-xl font-semibold mb-2" style="color: #0f172a;">Ophthalmology</h4>
+      <p class="text-sm leading-relaxed" style="color: #64748b;">Complete eye care services from routine exams to advanced surgical procedures.</p>
+     </div><!-- Service Card 6 -->
+     <div class="group p-6 rounded-2xl transition-all duration-300 hover:shadow-xl hover:-translate-y-1" style="background-color: #ffffff; border: 1px solid #e2e8f0;">
+      <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-4" style="background-color: #ccfbf1;">
+       <svg class="w-7 h-7" style="color: #0d9488;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+       </svg>
+      </div>
+      <h4 class="font-heading text-xl font-semibold mb-2" style="color: #0f172a;">Emergency</h4>
+      <p class="text-sm leading-relaxed" style="color: #64748b;">Round-the-clock emergency services with rapid response and expert care.</p>
+     </div>
+    </div>
+   </section><!-- Departments Section -->
+   <section id="departments" class="py-16 sm:py-24" style="background-color: #ffffff;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-12"><span class="inline-block px-4 py-1.5 rounded-full text-sm font-medium mb-4" style="background-color: #ccfbf1; color: #0f766e;">Departments</span>
+      <h3 class="font-heading text-3xl sm:text-4xl font-bold mb-4" style="color: #0f172a;">Specialized Care Units</h3>
+      <p class="max-w-2xl mx-auto" style="color: #64748b;">Our hospital houses multiple specialized departments staffed by experienced professionals.</p>
+     </div>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="p-5 rounded-xl text-center transition-all hover:shadow-lg cursor-pointer" style="background-color: #f8fafc; border: 1px solid #e2e8f0;"><span class="text-3xl mb-3 block">🫀</span> <span class="font-medium" style="color: #0f172a;">Cardiology</span>
+      </div>
+      <div class="p-5 rounded-xl text-center transition-all hover:shadow-lg cursor-pointer" style="background-color: #f8fafc; border: 1px solid #e2e8f0;"><span class="text-3xl mb-3 block">🧠</span> <span class="font-medium" style="color: #0f172a;">Neurology</span>
+      </div>
+      <div class="p-5 rounded-xl text-center transition-all hover:shadow-lg cursor-pointer" style="background-color: #f8fafc; border: 1px solid #e2e8f0;"><span class="text-3xl mb-3 block">🦴</span> <span class="font-medium" style="color: #0f172a;">Orthopedics</span>
+      </div>
+      <div class="p-5 rounded-xl text-center transition-all hover:shadow-lg cursor-pointer" style="background-color: #f8fafc; border: 1px solid #e2e8f0;"><span class="text-3xl mb-3 block">👶</span> <span class="font-medium" style="color: #0f172a;">Pediatrics</span>
+      </div>
+      <div class="p-5 rounded-xl text-center transition-all hover:shadow-lg cursor-pointer" style="background-color: #f8fafc; border: 1px solid #e2e8f0;"><span class="text-3xl mb-3 block">🏥</span> <span class="font-medium" style="color: #0f172a;">General Surgery</span>
+      </div>
+      <div class="p-5 rounded-xl text-center transition-all hover:shadow-lg cursor-pointer" style="background-color: #f8fafc; border: 1px solid #e2e8f0;"><span class="text-3xl mb-3 block">🩺</span> <span class="font-medium" style="color: #0f172a;">Internal Medicine</span>
+      </div>
+      <div class="p-5 rounded-xl text-center transition-all hover:shadow-lg cursor-pointer" style="background-color: #f8fafc; border: 1px solid #e2e8f0;"><span class="text-3xl mb-3 block">👁️</span> <span class="font-medium" style="color: #0f172a;">Ophthalmology</span>
+      </div>
+      <div class="p-5 rounded-xl text-center transition-all hover:shadow-lg cursor-pointer" style="background-color: #f8fafc; border: 1px solid #e2e8f0;"><span class="text-3xl mb-3 block">🦷</span> <span class="font-medium" style="color: #0f172a;">Dental Care</span>
+      </div>
+     </div>
+    </div>
+   </section><!-- Doctors Section -->
+   <section id="doctors" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+    <div class="text-center mb-12"><span class="inline-block px-4 py-1.5 rounded-full text-sm font-medium mb-4" style="background-color: #ccfbf1; color: #0f766e;">Medical Team</span>
+     <h3 class="font-heading text-3xl sm:text-4xl font-bold mb-4" style="color: #0f172a;">Meet Our Experts</h3>
+     <p class="max-w-2xl mx-auto" style="color: #64748b;">Our team of dedicated physicians brings years of experience and expertise to your care.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"><!-- Doctor 1 -->
+     <div class="group rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-xl" style="background-color: #ffffff; border: 1px solid #e2e8f0;">
+      <div class="aspect-square flex items-center justify-center" style="background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%);">
+       <svg class="w-24 h-24" style="color: #0d9488;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+       </svg>
+      </div>
+      <div class="p-5 text-center">
+       <h4 class="font-heading font-semibold text-lg" style="color: #0f172a;">Dr. Sarah Mitchell</h4>
+       <p class="text-sm mb-3" style="color: #0d9488;">Chief Cardiologist</p>
+       <p class="text-xs" style="color: #64748b;">15+ years experience</p>
+      </div>
+     </div><!-- Doctor 2 -->
+     <div class="group rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-xl" style="background-color: #ffffff; border: 1px solid #e2e8f0;">
+      <div class="aspect-square flex items-center justify-center" style="background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%);">
+       <svg class="w-24 h-24" style="color: #0d9488;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+       </svg>
+      </div>
+      <div class="p-5 text-center">
+       <h4 class="font-heading font-semibold text-lg" style="color: #0f172a;">Dr. James Chen</h4>
+       <p class="text-sm mb-3" style="color: #0d9488;">Head Neurologist</p>
+       <p class="text-xs" style="color: #64748b;">12+ years experience</p>
+      </div>
+     </div><!-- Doctor 3 -->
+     <div class="group rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-xl" style="background-color: #ffffff; border: 1px solid #e2e8f0;">
+      <div class="aspect-square flex items-center justify-center" style="background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%);">
+       <svg class="w-24 h-24" style="color: #0d9488;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+       </svg>
+      </div>
+      <div class="p-5 text-center">
+       <h4 class="font-heading font-semibold text-lg" style="color: #0f172a;">Dr. Emily Rodriguez</h4>
+       <p class="text-sm mb-3" style="color: #0d9488;">Pediatric Specialist</p>
+       <p class="text-xs" style="color: #64748b;">10+ years experience</p>
+      </div>
+     </div><!-- Doctor 4 -->
+     <div class="group rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-xl" style="background-color: #ffffff; border: 1px solid #e2e8f0;">
+      <div class="aspect-square flex items-center justify-center" style="background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%);">
+       <svg class="w-24 h-24" style="color: #0d9488;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+       </svg>
+      </div>
+      <div class="p-5 text-center">
+       <h4 class="font-heading font-semibold text-lg" style="color: #0f172a;">Dr. Michael Park</h4>
+       <p class="text-sm mb-3" style="color: #0d9488;">Orthopedic Surgeon</p>
+       <p class="text-xs" style="color: #64748b;">18+ years experience</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="py-16 sm:py-24" style="background: linear-gradient(135deg, #0d9488 0%, #0f766e 50%, #134e4a 100%);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="text-white"><span class="inline-block px-4 py-1.5 rounded-full text-sm font-medium mb-4" style="background-color: rgba(255,255,255,0.15);">Contact Us</span>
+       <h3 class="font-heading text-3xl sm:text-4xl font-bold mb-6">Get In Touch</h3>
+       <p class="text-emerald-100 mb-8 leading-relaxed">Have questions or need to schedule an appointment? Reach out to us and our team will assist you promptly.</p>
+       <div class="space-y-4">
+        <div class="flex items-center gap-4">
+         <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background-color: rgba(255,255,255,0.15);">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+         </div>
+         <div>
+          <p class="text-emerald-200 text-sm">Address</p>
+          <p id="contact-address" class="font-medium">123 Healthcare Blvd, Medical City, MC 12345</p>
+         </div>
+        </div>
+        <div class="flex items-center gap-4">
+         <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background-color: rgba(255,255,255,0.15);">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+         </div>
+         <div>
+          <p class="text-emerald-200 text-sm">Phone</p>
+          <p id="contact-phone" class="font-medium">(555) 123-4567</p>
+         </div>
+        </div>
+        <div class="flex items-center gap-4">
+         <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background-color: rgba(255,255,255,0.15);">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+         </div>
+         <div>
+          <p class="text-emerald-200 text-sm">Hours</p>
+          <p class="font-medium">Mon-Fri: 8AM-8PM | Emergency: 24/7</p>
+         </div>
+        </div>
+       </div>
+      </div><!-- Appointment Form -->
+      <div class="p-6 sm:p-8 rounded-2xl shadow-2xl" style="background-color: #ffffff;">
+       <h4 class="font-heading text-2xl font-bold mb-6" style="color: #0f172a;">Book an Appointment</h4>
+       <form id="appointment-form" class="space-y-4">
+        <div><label for="name" class="block text-sm font-medium mb-1.5" style="color: #374151;">Full Name</label> <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-xl text-sm transition-all focus:ring-2 focus:outline-none" style="background-color: #f8fafc; border: 1px solid #e2e8f0; color: #0f172a;" placeholder="John Doe">
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+         <div><label for="email" class="block text-sm font-medium mb-1.5" style="color: #374151;">Email</label> <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-xl text-sm transition-all focus:ring-2 focus:outline-none" style="background-color: #f8fafc; border: 1px solid #e2e8f0; color: #0f172a;" placeholder="john@email.com">
+         </div>
+         <div><label for="phone" class="block text-sm font-medium mb-1.5" style="color: #374151;">Phone</label> <input type="tel" id="phone" name="phone" required class="w-full px-4 py-3 rounded-xl text-sm transition-all focus:ring-2 focus:outline-none" style="background-color: #f8fafc; border: 1px solid #e2e8f0; color: #0f172a;" placeholder="(555) 000-0000">
+         </div>
+        </div>
+        <div><label for="department" class="block text-sm font-medium mb-1.5" style="color: #374151;">Department</label> <select id="department" name="department" required class="w-full px-4 py-3 rounded-xl text-sm transition-all focus:ring-2 focus:outline-none" style="background-color: #f8fafc; border: 1px solid #e2e8f0; color: #0f172a;"> <option value="">Select Department</option> <option value="cardiology">Cardiology</option> <option value="neurology">Neurology</option> <option value="orthopedics">Orthopedics</option> <option value="pediatrics">Pediatrics</option> <option value="general">General Medicine</option> <option value="dental">Dental Care</option> </select>
+        </div>
+        <div><label for="date" class="block text-sm font-medium mb-1.5" style="color: #374151;">Preferred Date</label> <input type="date" id="date" name="date" required class="w-full px-4 py-3 rounded-xl text-sm transition-all focus:ring-2 focus:outline-none" style="background-color: #f8fafc; border: 1px solid #e2e8f0; color: #0f172a;">
+        </div>
+        <div><label for="message" class="block text-sm font-medium mb-1.5" style="color: #374151;">Additional Notes</label> <textarea id="message" name="message" rows="3" class="w-full px-4 py-3 rounded-xl text-sm transition-all focus:ring-2 focus:outline-none resize-none" style="background-color: #f8fafc; border: 1px solid #e2e8f0; color: #0f172a;" placeholder="Describe your symptoms or concerns..."></textarea>
+        </div><button type="submit" class="w-full py-3.5 rounded-xl text-white font-medium transition-all hover:shadow-lg hover:scale-[1.02]" style="background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);"> Request Appointment </button>
+       </form>
+       <div id="form-success" class="hidden text-center py-8">
+        <div class="w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center" style="background-color: #ccfbf1;">
+         <svg class="w-8 h-8" style="color: #0d9488;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+         </svg>
+        </div>
+        <h4 class="font-heading text-xl font-bold mb-2" style="color: #0f172a;">Request Submitted!</h4>
+        <p class="text-sm" style="color: #64748b;">We'll contact you shortly to confirm your appointment.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer style="background-color: #0f172a;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+      <div>
+       <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);">
+         <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+         </svg>
+        </div><span id="footer-hospital-name" class="font-heading font-semibold text-white">City General Hospital</span>
+       </div>
+       <p class="text-sm leading-relaxed" style="color: #94a3b8;">Providing exceptional healthcare with compassion and expertise since 1985.</p>
+      </div>
+      <div>
+       <h5 class="font-semibold text-white mb-4">Quick Links</h5>
+       <ul class="space-y-2 text-sm" style="color: #94a3b8;">
+        <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+        <li><a href="#departments" class="hover:text-white transition-colors">Departments</a></li>
+        <li><a href="#doctors" class="hover:text-white transition-colors">Our Doctors</a></li>
+        <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+       </ul>
+      </div>
+      <div>
+       <h5 class="font-semibold text-white mb-4">Services</h5>
+       <ul class="space-y-2 text-sm" style="color: #94a3b8;">
+        <li>Emergency Care</li>
+        <li>Outpatient Services</li>
+        <li>Diagnostics</li>
+        <li>Rehabilitation</li>
+       </ul>
+      </div>
+      <div>
+       <h5 class="font-semibold text-white mb-4">Emergency</h5>
+       <p class="text-2xl font-bold mb-2" style="color: #0d9488;">911</p>
+       <p class="text-sm" style="color: #94a3b8;">For medical emergencies, call immediately.</p>
+      </div>
+     </div>
+     <div class="pt-8 text-center text-sm" style="border-top: 1px solid #1e293b; color: #64748b;">
+      <p>© 2024 City General Hospital. All rights reserved.</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      hospital_name: 'City General Hospital',
+      tagline: 'Compassionate Care, Advanced Medicine',
+      hero_title: 'Your Health Is Our Priority',
+      hero_subtitle: 'Providing exceptional healthcare with cutting-edge technology and compassionate medical professionals dedicated to your well-being.',
+      phone_number: '(555) 123-4567',
+      address: '123 Healthcare Blvd, Medical City, MC 12345',
+      background_color: '#f8fafc',
+      surface_color: '#ffffff',
+      text_color: '#0f172a',
+      primary_color: '#0d9488',
+      secondary_color: '#64748b',
+      font_family: 'DM Sans',
+      font_size: 16
+    };
+
+    async function onConfigChange(config) {
+      // Update hospital name
+      const hospitalName = config.hospital_name || defaultConfig.hospital_name;
+      document.getElementById('nav-hospital-name').textContent = hospitalName;
+      document.getElementById('footer-hospital-name').textContent = hospitalName;
+
+      // Update tagline
+      document.getElementById('nav-tagline').textContent = config.tagline || defaultConfig.tagline;
+
+      // Update hero section
+      document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+      document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      document.getElementById('hero-phone').textContent = config.phone_number || defaultConfig.phone_number;
+
+      // Update contact section
+      document.getElementById('contact-phone').textContent = config.phone_number || defaultConfig.phone_number;
+      document.getElementById('contact-address').textContent = config.address || defaultConfig.address;
+
+      // Apply colors
+      const primaryColor = config.primary_color || defaultConfig.primary_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+
+      document.getElementById('app-wrapper').style.backgroundColor = bgColor;
+
+      // Apply font
+      const customFont = config.font_family || defaultConfig.font_family;
+      document.body.style.fontFamily = `${customFont}, sans-serif`;
+
+      // Apply font size
+      const baseSize = config.font_size || defaultConfig.font_size;
+      document.body.style.fontSize = `${baseSize}px`;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => { config.background_color = value; window.elementSdk.setConfig({ background_color: value }); }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => { config.surface_color = value; window.elementSdk.setConfig({ surface_color: value }); }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => { config.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); }
+          },
+          {
+            get: () => config.secondary_color || defaultConfig.secondary_color,
+            set: (value) => { config.secondary_color = value; window.elementSdk.setConfig({ secondary_color: value }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => { config.font_family = value; window.elementSdk.setConfig({ font_family: value }); }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => { config.font_size = value; window.elementSdk.setConfig({ font_size: value }); }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['hospital_name', config.hospital_name || defaultConfig.hospital_name],
+        ['tagline', config.tagline || defaultConfig.tagline],
+        ['hero_title', config.hero_title || defaultConfig.hero_title],
+        ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+        ['phone_number', config.phone_number || defaultConfig.phone_number],
+        ['address', config.address || defaultConfig.address]
+      ]);
+    }
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    // Form submission handler
+    document.getElementById('appointment-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      this.classList.add('hidden');
+      document.getElementById('form-success').classList.remove('hidden');
+    });
+
+    // Set minimum date to today
+    const dateInput = document.getElementById('date');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9dafc88370839891',t:'MTc3MzI4Njg4Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
